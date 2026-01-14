@@ -1,0 +1,6 @@
+@keyframes shootingStar {
+    to {
+        transform: translateX(100vw) translateY(100vh);
+        opacity: 0;
+    }
+}

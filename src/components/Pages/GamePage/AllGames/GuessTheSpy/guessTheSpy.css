@@ -1,0 +1,129 @@
+.flip-card {
+    background-color: transparent;
+    width: 300px;
+    height: 400px;
+    perspective: 1000px;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flip-card-back {
+    transform: rotateY(180deg);
+}
+
+.glow-text {
+    text-shadow: 0 0 10px rgba(215, 6, 238, 0.8),
+        0 0 20px rgba(0, 114, 171, 0.6),
+        0 0 30px rgba(113, 0, 74, 0.4);
+    animation: glow-pulse 2s ease-in-out infinite;
+}
+
+.glow-card {
+    text-shadow: 0 0 10px rgba(17, 0, 64, 0.8),
+        0 0 20px rgba(169, 0, 175, 0.842),
+        0 0 30px rgba(3, 132, 168, 0.4);
+    animation: card-pulse 2s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+
+    0%,
+    100% {
+        text-shadow: 0 0 10px rgba(73, 0, 62, 0.8),
+            0 0 20px rgba(0, 118, 208, 0.6),
+            0 0 30px rgba(141, 1, 144, 0.89);
+    }
+
+    50% {
+        text-shadow: 0 0 20px rgb(210, 0, 247),
+            0 0 30px rgba(169, 0, 169, 0.8),
+            0 0 40px rgba(98, 9, 95, 0.6);
+    }
+}
+
+@keyframes card-pulse {
+
+    0%,
+    100% {
+        text-shadow: 0 0 10px rgba(0, 53, 102, 0.8),
+            0 0 20px rgba(0, 118, 208, 0.6),
+            0 0 30px rgba(58, 0, 59, 0.89);
+    }
+
+    50% {
+        text-shadow: 0 0 20px rgb(0, 50, 88),
+            0 0 30px rgba(100, 3, 124, 0.8),
+            0 0 40px rgba(0, 43, 104, 0.6);
+    }
+}
+
+.bg-linear-to-right {
+    background-image: linear-gradient(to right, var(--tw-gradient-stops));
+}
+
+.bg-linear-to-topright {
+    background-image: linear-gradient(to top right, var(--tw-gradient-stops));
+}
+
+.bg-linear-to-bottom {
+    background-image: linear-gradient(to bottom, var(--tw-gradient-stops));
+}
+
+button {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+div[class*="bg-gray"] {
+    animation: slideIn 0.3s ease-out;
+}
